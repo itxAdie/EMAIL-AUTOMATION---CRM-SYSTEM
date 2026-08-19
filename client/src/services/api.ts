@@ -2,7 +2,7 @@ import axios from 'axios';
 import type { ApiResponse, DashboardData, Email, Customer, Company, Lead, Opportunity, TechnicalCase, Quotation, ApprovalRequest, FollowUp, Tender, AuditLog, KnowledgeDocument, ServiceRequest } from './types';
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: import.meta.env.VITE_API_URL || '/api',
   headers: { 'Content-Type': 'application/json' },
 });
 

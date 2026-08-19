@@ -1,9 +1,6 @@
 {
-  "buildCommand": "node bundle-api.js && cd client && npm install && npm run build",
+  "buildCommand": "cd client && npm install && npm run build",
   "outputDirectory": "client/dist",
-  "installCommand": "npm install && cd server && npm install && cd ../client && npm install",
-  "framework": null,
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "/api" }
-  ]
+  "installCommand": "cd client && npm install",
+  "framework": "vite"
 }
