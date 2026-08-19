@@ -14,7 +14,3 @@ export const config = {
   openaiModel: process.env.OPENAI_MODEL || 'gpt-4o',
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
 };
-
-// Debug: log whether env vars are loaded
-console.log('[Config] MONGODB_URI is', process.env.MONGODB_URI ? 'SET (length=' + process.env.MONGODB_URI.length + ')' : 'MISSING');
-console.log('[Config] CLIENT_URL is', process.env.CLIENT_URL ? 'SET' : 'MISSING');
