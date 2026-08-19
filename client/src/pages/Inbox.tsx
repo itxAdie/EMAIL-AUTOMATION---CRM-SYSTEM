@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { emailApi } from '../services/api';
 import type { Email } from '../services/types';
-import { Mail, AlertTriangle, Clock, CheckCircle, Eye, Bot, Send, ArrowUpRight } from 'lucide-react';
+import { Mail, AlertTriangle, CheckCircle, Bot, Send, ArrowUpRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const statusColors: Record<string, string> = {

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { knowledgeApi } from '../services/api';
 import type { KnowledgeDocument } from '../services/types';
-import { BookOpen, Plus, CheckCircle } from 'lucide-react';
+import { BookOpen, CheckCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const statusColors: Record<string, string> = {

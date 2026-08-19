@@ -4,8 +4,7 @@ import type { DashboardData } from '../services/types';
 import {
   Mail, Users, Briefcase, Target, FileText,
   CheckCircle, Clock, AlertTriangle, Wrench,
-  Activity, ArrowUpRight, ArrowDownRight,
-} from 'lucide-react';
+  Activity } from 'lucide-react';
 
 export default function Dashboard() {
   const [data, setData] = useState<DashboardData | null>(null);

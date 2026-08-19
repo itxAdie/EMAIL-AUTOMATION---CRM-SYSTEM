@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { customerApi } from '../services/api';
 import type { Customer } from '../services/types';
-import { Users, Plus, Mail, Phone } from 'lucide-react';
+import { Users, Mail, Phone } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function Customers() {

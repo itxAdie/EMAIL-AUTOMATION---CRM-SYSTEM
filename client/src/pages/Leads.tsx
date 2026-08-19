@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { leadApi } from '../services/api';
 import type { Lead } from '../services/types';
-import { Target, DollarSign } from 'lucide-react';
+import { Target } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const statusColors: Record<string, string> = {
