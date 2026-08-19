@@ -1,5 +1,5 @@
-import { VercelRequest, VercelResponse } from '@vercel/node';
 import mongoose from 'mongoose';
+import type { IncomingMessage, ServerResponse } from 'http';
 
 let isConnected = false;
 
@@ -13,14 +13,15 @@ async function connectToDatabase() {
   isConnected = true;
 }
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+export default async function handler(req: IncomingMessage, res: ServerResponse) {
   try {
     await connectToDatabase();
   } catch (error: any) {
-    return res.status(500).json({
+    res.writeHead(500, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({
       success: false,
       error: { message: 'Database connection failed' },
-    });
+    }));
   }
 
   const app = require('../server/dist/app').default;
