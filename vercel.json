@@ -1,14 +1,8 @@
 {
-  "buildCommand": "cd server && npx tsc && cd ../client && npm run build",
+  "buildCommand": "node bundle-api.js && cd client && npm install && npm run build",
   "outputDirectory": "client/dist",
-  "installCommand": "cd server && npm install && cd ../client && npm install",
+  "installCommand": "npm install && cd server && npm install && cd ../client && npm install",
   "framework": null,
-  "functions": {
-    "api/index.ts": {
-      "includeFiles": "server/dist/**",
-      "maxDuration": 30
-    }
-  },
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api" }
   ]

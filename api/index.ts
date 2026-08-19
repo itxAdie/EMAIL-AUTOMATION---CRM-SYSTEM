@@ -23,6 +23,6 @@ export default async function handler(req: any, res: any) {
     return;
   }
 
-  const app = require('../server/dist/app').default;
+  const { default: app } = require('./app');
   return app(req, res);
 }
