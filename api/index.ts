@@ -1,5 +1,4 @@
 import mongoose from 'mongoose';
-import app from '../server/src/app';
 
 let isConnected = false;
 
@@ -24,5 +23,6 @@ export default async function handler(req: any, res: any) {
     return;
   }
 
+  const app = require('../server/dist/app').default;
   return app(req, res);
 }
