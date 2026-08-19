@@ -6,4 +6,5 @@ build/
 *.log
 .DS_Store
 coverage/
-api/app.js
+api/index.js
+api/handler.ts
