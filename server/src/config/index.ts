@@ -1,6 +1,11 @@
 import dotenv from 'dotenv';
 import path from 'path';
-dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+
+try {
+  dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+} catch {
+  // On Vercel, env vars are set in the dashboard, no .env file needed
+}
 
 export const config = {
   port: parseInt(process.env.PORT || '5000', 10),
