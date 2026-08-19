@@ -9,8 +9,13 @@ import routes from './routes';
 
 const app = express();
 
-app.use(helmet());
-app.use(cors({ origin: config.clientUrl, credentials: true }));
+app.use(helmet({
+  crossOriginResourcePolicy: false,
+}));
+app.use(cors({
+  origin: true,
+  credentials: true,
+}));
 app.use(morgan('combined', {
   stream: { write: (message: string) => logger.info(message.trim()) },
 }));
