@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import type { IncomingMessage, ServerResponse } from 'http';
+import app from '../server/src/app';
 
 let isConnected = false;
 
@@ -13,17 +13,16 @@ async function connectToDatabase() {
   isConnected = true;
 }
 
-export default async function handler(req: IncomingMessage, res: ServerResponse) {
+export default async function handler(req: any, res: any) {
   try {
     await connectToDatabase();
   } catch (error: any) {
-    res.writeHead(500, { 'Content-Type': 'application/json' });
-    return res.end(JSON.stringify({
+    res.status(500).json({
       success: false,
       error: { message: 'Database connection failed' },
-    }));
+    });
+    return;
   }
 
-  const app = require('../server/dist/app').default;
   return app(req, res);
 }

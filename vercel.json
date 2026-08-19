@@ -1,11 +1,10 @@
 {
-  "buildCommand": "cd server && npm install && npx tsc && cd ../client && npm install && npm run build",
+  "buildCommand": "cd client && npm install && npm run build",
   "outputDirectory": "client/dist",
   "installCommand": "cd server && npm install && cd ../client && npm install",
   "framework": null,
   "functions": {
     "api/index.ts": {
-      "includeFiles": "server/dist/**",
       "maxDuration": 30
     }
   },
