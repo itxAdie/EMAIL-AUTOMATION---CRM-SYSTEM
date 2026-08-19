@@ -5,6 +5,9 @@ const fs = require('fs');
 const apiDir = path.join(__dirname, 'api');
 const serverDir = path.join(__dirname, 'server');
 
+// Ensure api directory exists
+fs.mkdirSync(apiDir, { recursive: true });
+
 // Clean up any previous handler.ts
 const handlerPath = path.join(apiDir, 'handler.ts');
 if (fs.existsSync(handlerPath)) fs.unlinkSync(handlerPath);
